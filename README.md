@@ -31,7 +31,6 @@ The source of my personal portfolio website — a single-page site presenting my
 
 - GitHub: https://github.com/erfanworks
 - LinkedIn: https://www.linkedin.com/in/erfan-hasnat-shawon-6471b238a
-- Upwork: https://www.upwork.com/freelancers/~0195c4912b0e4b973f
 
 ## License
 
