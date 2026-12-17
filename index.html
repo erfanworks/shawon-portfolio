@@ -220,6 +220,47 @@ footer{margin-top:96px;border-top:1px solid var(--border);padding:34px 0 44px}
  .phone{width:30%}
  section{padding-top:66px}
 }
+
+/* ---------- project deep dive ---------- */
+.feat{cursor:pointer}
+.feat-actions .btn-deep{background:rgba(124,108,255,.14);border-color:rgba(124,108,255,.45);color:#c9c2ff}
+.feat-actions .btn-deep:hover{background:rgba(124,108,255,.26);transform:translateY(-2px)}
+.deep-hint{display:inline-flex;align-items:center;gap:7px;margin-top:14px;font-size:.86rem;font-weight:600;color:#c9c2ff}
+.dd-overlay{position:fixed;inset:0;z-index:300;background:rgba(3,5,10,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .25s}
+.dd-overlay.open{opacity:1;pointer-events:auto}
+.dd-panel{position:absolute;inset:4vh 50% auto auto;transform:translateX(50%) translateY(14px);width:min(920px,94vw);max-height:92vh;overflow-y:auto;background:linear-gradient(180deg,#0d1222,#080b14);border:1px solid var(--border2);border-radius:22px;box-shadow:0 40px 120px -30px rgba(0,0,0,.8);transition:transform .25s;scrollbar-width:thin}
+.dd-overlay.open .dd-panel{transform:translateX(50%) translateY(0)}
+.dd-head{position:sticky;top:0;z-index:5;display:flex;align-items:flex-start;gap:16px;padding:26px 30px 18px;background:rgba(10,14,26,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.dd-head h3{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.dd-head .sub{color:var(--flutter);font-weight:600;font-size:.95rem;margin-top:3px}
+.dd-close{margin-left:auto;flex:none;width:40px;height:40px;border-radius:11px;border:1px solid var(--border2);background:rgba(148,163,184,.08);color:var(--text);font-size:1.05rem;cursor:pointer}
+.dd-close:hover{background:rgba(148,163,184,.18)}
+.dd-body{padding:26px 30px 34px}
+.dd-body h4{font-size:1.05rem;font-weight:800;margin:28px 0 10px;letter-spacing:-.01em}
+.dd-body h4:first-child{margin-top:0}
+.dd-body p{color:var(--muted);margin-bottom:12px}
+.dd-body p strong{color:var(--text)}
+.dd-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.dd-mini{background:rgba(148,163,184,.05);border:1px solid var(--border);border-radius:14px;padding:16px 18px}
+.dd-mini h5{font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--flutter);margin-bottom:8px}
+.dd-mini ul{list-style:none}
+.dd-mini li{color:var(--muted);font-size:.92rem;padding:3px 0 3px 18px;position:relative}
+.dd-mini li::before{content:"";position:absolute;left:0;top:12px;width:7px;height:7px;border-radius:2px;background:var(--grad)}
+.code-win{border:1px solid var(--border2);border-radius:14px;overflow:hidden;margin:14px 0 6px;background:#060a14}
+.code-bar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:rgba(148,163,184,.07);border-bottom:1px solid var(--border);font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+.code-bar .dot{width:10px;height:10px;border-radius:50%}
+.code-bar .path{margin-left:6px;color:#c9d4e8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.code-bar .lang{margin-left:auto;flex:none;color:var(--flutter);font-weight:600}
+.code-bar .copy{flex:none;background:rgba(148,163,184,.1);border:1px solid var(--border2);color:var(--muted);border-radius:7px;padding:4px 10px;font-family:var(--mono);font-size:.72rem;cursor:pointer}
+.code-bar .copy:hover{color:var(--text)}
+.code-win pre{margin:0;padding:16px 18px;overflow-x:auto;font-family:var(--mono);font-size:.82rem;line-height:1.6;color:#dbe4f3}
+.tok-k{color:#c792ea}.tok-s{color:#a5e8a1}.tok-c{color:#5f7191;font-style:italic}.tok-n{color:#f7b26a}.tok-t{color:#7dd3fc}.tok-f{color:#82aaff}
+.code-note{background:rgba(19,185,253,.06);border:1px solid rgba(19,185,253,.22);border-radius:12px;padding:14px 18px;margin:10px 0 4px}
+.code-note p{margin:0;font-size:.95rem}
+.dd-shots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.dd-shots img{width:100%;border-radius:14px;border:1px solid var(--border);display:block}
+.dd-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+@media(max-width:720px){.dd-grid{grid-template-columns:1fr}.dd-body{padding:20px 18px 28px}.dd-head{padding:20px 18px 14px}.dd-shots{grid-template-columns:repeat(3,1fr);gap:8px}.code-win pre{font-size:.74rem}}
 </style>
 </head>
 <body>
@@ -323,7 +364,7 @@ footer{margin-top:96px;border-top:1px solid var(--border);padding:34px 0 44px}
     <div class="sec-head reveal">
       <p class="kicker">// Shipped Work</p>
       <h2>Apps I've shipped</h2>
-      <p>These are real apps, not mockups. You can download them, and the code is on GitHub.</p>
+      <p>These are real apps, not mockups. You can download them, and the code is on GitHub. Click any project for a technical deep dive with real code from the repos.</p>
     </div>
     <div class="featured">
 
@@ -343,6 +384,7 @@ footer{margin-top:96px;border-top:1px solid var(--border);padding:34px 0 44px}
           <div class="feat-actions">
             <a class="btn btn-primary btn-sm" href="https://apps.apple.com/app/focus-key-stay-focused/id6775448452" target="_blank" rel="noopener">View on the App Store</a>
             <a class="btn btn-ghost btn-sm" href="https://github.com/erfanworks/focus-key-nfc-app" target="_blank" rel="noopener">Source on GitHub</a>
+            <button class="btn btn-deep btn-sm" data-open="focuskey" type="button">Technical deep dive</button>
           </div>
         </div>
         <div class="feat-media" aria-label="Focus Key screenshots">
@@ -369,6 +411,7 @@ footer{margin-top:96px;border-top:1px solid var(--border);padding:34px 0 44px}
             <a class="btn btn-primary btn-sm" href="https://apps.apple.com/us/app/gogreenmatrix-travel/id6761647571" target="_blank" rel="noopener">App Store</a>
             <a class="btn btn-ghost btn-sm" href="https://play.google.com/store/apps/details?id=app.GoGreenMatrix" target="_blank" rel="noopener">Google Play</a>
             <a class="btn btn-ghost btn-sm" href="https://github.com/erfanworks/gogreenmatrix-travel" target="_blank" rel="noopener">GitHub</a>
+            <button class="btn btn-deep btn-sm" data-open="gogreen" type="button">Technical deep dive</button>
           </div>
         </div>
         <div class="feat-media" aria-label="GoGreenMatrix Travel screenshots">
@@ -393,6 +436,7 @@ footer{margin-top:96px;border-top:1px solid var(--border);padding:34px 0 44px}
           <div class="stack-row"><span>Flutter</span><span>Dart</span><span>Riverpod</span><span>Firebase</span><span>Stripe</span><span>ManagedSettings</span></div>
           <div class="feat-actions">
             <a class="btn btn-primary btn-sm" href="https://github.com/erfanworks/locked-in-riverpod" target="_blank" rel="noopener">See the code on GitHub</a>
+            <button class="btn btn-deep btn-sm" data-open="lockedin" type="button">Technical deep dive</button>
           </div>
         </div>
         <div class="feat-media" aria-label="Locked In screenshots">
@@ -710,6 +754,432 @@ footer{margin-top:96px;border-top:1px solid var(--border);padding:34px 0 44px}
   },{threshold:.5});
   document.querySelectorAll('[data-count]').forEach(function(el){cio.observe(el);});
   document.getElementById('year').textContent=new Date().getFullYear();
+})();
+</script>
+
+<div class="dd-overlay" id="ddOverlay" aria-hidden="true">
+
+  <div class="dd-panel" id="dd-focuskey" role="dialog" aria-modal="true" aria-label="Focus Key - Stay Focused technical deep dive" style="display:none">
+    <div class="dd-head">
+      <div>
+        <span class="feat-badge badge-live">● Live on the App Store</span>
+        <h3>Focus Key - Stay Focused</h3>
+        <p class="sub">iOS focus app with NFC and Screen Time blocking</p>
+      </div>
+      <button class="dd-close" type="button" aria-label="Close">&#10005;</button>
+    </div>
+    <div class="dd-body">
+      <h4>What this project is</h4>
+      <p>Focus Key helps people stay off their phones. You start a focus session, the apps you picked get blocked at the operating system level, and the only way to end the session early is to tap a physical NFC tag. The hard part of this product is not the Flutter UI. It is making the block hold when iOS suspends or kills the app, and that is why most of the serious work sits in Swift.</p>
+      <div class="dd-grid">
+        <div class="dd-mini"><h5>How it is built</h5><ul>
+            <li>Flutter split by feature under lib/features (lock, pairing, auth, friends, history), shared code in lib/core</li>
+            <li>GetX for state and routing on the Dart side, controllers and bindings per feature</li>
+            <li>Native iOS in Swift: AppLockManager owns FamilyControls authorisation, the app picker and ManagedSettings shield changes</li>
+            <li>Three app extensions: DeviceActivityMonitor (re-locks when a break ends), ShieldConfiguration (the blocked screen), ShieldAction</li>
+            <li>App group UserDefaults is the shared contract between app and extensions, so a shield can be re-applied when Flutter is not running</li>
+          </ul></div>
+        <div class="dd-mini"><h5>Key features</h5><ul>
+            <li>Real iOS app blocking through FamilyControls and ManagedSettings, with per-mode app and category selections</li>
+            <li>Breaks that re-lock at the OS level through a DeviceActivityMonitor extension, even if the app is killed</li>
+            <li>NFC pairing and unlocking with cross-format tag ID reading</li>
+            <li>Custom blocked screen through a ShieldConfiguration extension</li>
+            <li>Focus modes with their own locked app lists and a hold-to-lock interaction</li>
+            <li>Push notifications and reminders through Firebase Messaging</li>
+          </ul></div>
+      </div>
+      <h4>Real code from the repo</h4>
+      <p>This is the actual production code, not a cleaned-up sample. I picked the parts that carry the product, and I explain what each one does under the code.</p>
+
+      <h4>OS-level blocking and break re-lock (Swift)</h4>
+      <div class="code-win">
+        <div class="code-bar"><span class="dot" style="background:#f87171"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#34d399"></span><span class="path">ios/Runner/AppLockManager.swift</span><span class="lang">Swift</span><button class="copy" type="button">Copy</button></div>
+        <pre><code data-lang="swift">func applyShield(modeId: String) {
+        // [BREAK-END] An explicit shield change from Dart supersedes any pending break-end.
+        clearBreakEnd()
+
+        let selection = loadSelection(for: modeId)
+        store.shield.applications = selection.applicationTokens.isEmpty ? nil : selection.applicationTokens
+        store.shield.applicationCategories = selection.categoryTokens.isEmpty
+            ? nil
+            : ShieldSettings.ActivityCategoryPolicy.specific(selection.categoryTokens)
+        store.application.denyAppRemoval = true
+    }
+
+    // ...
+
+        // warningTime is measured backwards from intervalEnd, so
+        // (intervalEnd - warningTime) == breakEnd.
+        let warningSeconds = Int(intervalEnd.timeIntervalSince(breakEnd).rounded())
+        let warningTime: DateComponents? = warningSeconds &gt; 0
+            ? DateComponents(minute: warningSeconds / 60, second: warningSeconds % 60)
+            : nil
+
+        // Persist BEFORE scheduling so an immediate callback always finds it.
+        defaults.set(modeId, forKey: pendingBreakModeKey)
+        defaults.set(endEpochMs, forKey: pendingBreakEndKey)
+        defaults.synchronize()
+
+        let units: Set&lt;Calendar.Component&gt; = [.hour, .minute, .second]
+        let schedule = DeviceActivitySchedule(
+            intervalStart: calendar.dateComponents(units, from: intervalStart),
+            intervalEnd: calendar.dateComponents(units, from: intervalEnd),
+            repeats: false,
+            warningTime: warningTime
+        )</code></pre>
+      </div>
+      <div class="code-note"><p>I apply the block with ManagedSettingsStore, shielding the exact app and category tokens the user picked in the FamilyControls picker, and I also set denyAppRemoval so the app itself cannot be deleted to escape the lock. The harder problem was breaks: a Dart timer dies when iOS suspends the app, so I schedule the re-lock with DeviceActivity instead. Apple enforces a 15 minute minimum schedule, so for a shorter break I stretch the interval and use warningTime so the extension fires at the exact second the break ends. I save the pending break to the app group defaults before scheduling, so the extension always finds it, and the extension re-applies the shield even if the phone was locked and Flutter never woke up.</p></div>
+      <h4>Reading the NFC key across tag types (Dart)</h4>
+      <div class="code-win">
+        <div class="code-bar"><span class="dot" style="background:#f87171"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#34d399"></span><span class="path">lib/core/services/nfc_service.dart</span><span class="lang">Dart</span><button class="copy" type="button">Copy</button></div>
+        <pre><code data-lang="dart">NfcManager.instance.startSession(
+      pollingOptions: {
+        NfcPollingOption.iso14443,
+        NfcPollingOption.iso15693,
+      },
+      onDiscovered: (NfcTag tag) async {
+        try {
+          print(&quot;NFC Tag Discovered: ${tag.data}&quot;);
+          String? tagId;
+
+          final identifier = tag.data[&#x27;ndef&#x27;]?[&#x27;identifier&#x27;] ??
+              tag.data[&#x27;nfca&#x27;]?[&#x27;identifier&#x27;] ??
+              tag.data[&#x27;mifare&#x27;]?[&#x27;identifier&#x27;] ??
+              tag.data[&#x27;nfcb&#x27;]?[&#x27;identifier&#x27;] ??
+              tag.data[&#x27;nfcf&#x27;]?[&#x27;identifier&#x27;] ??
+              tag.data[&#x27;nfcv&#x27;]?[&#x27;identifier&#x27;];
+
+          if (identifier != null) {
+            // Plain hex, no separator \u2014 matches backend UID format
+            tagId = (identifier as List&lt;int&gt;)
+                .map((e) =&gt; e.toRadixString(16).padLeft(2, &#x27;0&#x27;))
+                .join()
+                .toUpperCase();
+          }
+
+          if (tagId != null) {
+            onTagScanned(tagId);
+          } else {
+            onError(&quot;NFC tag detected, but could not retrieve unique ID.&quot;);
+          }</code></pre>
+      </div>
+      <div class="code-note"><p>This is the unlock path of the whole product: the user taps a physical NFC tag and the app has to turn that tap into one stable ID. Different tag families expose their identifier under different keys, so I check ndef, nfca, mifare, nfcb, nfcf and nfcv in order instead of assuming one format. I convert the raw bytes to plain uppercase hex because that is the format the backend stores, so pairing and unlocking always compare the same string. The session also polls both ISO 14443 and ISO 15693 tags, which covers the common sticker and card types a user might buy.</p></div>
+      <h4>Screenshots</h4>
+      <div class="dd-shots">
+        <img src="https://raw.githubusercontent.com/erfanworks/focus-key-nfc-app/main/focuskey-appstore-01.jpg" alt="Focus Key screenshot 1" loading="lazy">
+        <img src="https://raw.githubusercontent.com/erfanworks/focus-key-nfc-app/main/focuskey-appstore-02.jpg" alt="Focus Key screenshot 2" loading="lazy">
+        <img src="https://raw.githubusercontent.com/erfanworks/focus-key-nfc-app/main/focuskey-appstore-03.jpg" alt="Focus Key screenshot 3" loading="lazy">
+      </div>
+      <h4>Tech stack</h4>
+      <div class="stack-row"><span>Flutter</span><span>Dart</span><span>Swift</span><span>FamilyControls</span><span>ManagedSettings</span><span>DeviceActivity</span><span>GetX</span><span>nfc_manager</span><span>Firebase</span><span>Dio</span></div>
+      <div class="dd-links">
+        <a class="btn btn-primary btn-sm" href="https://apps.apple.com/app/focus-key-stay-focused/id6775448452" target="_blank" rel="noopener">View on the App Store</a>
+        <a class="btn btn-ghost btn-sm" href="https://github.com/erfanworks/focus-key-nfc-app" target="_blank" rel="noopener">Source on GitHub</a>
+      </div>
+    </div>
+  </div>
+  <div class="dd-panel" id="dd-gogreen" role="dialog" aria-modal="true" aria-label="GoGreenMatrix Travel technical deep dive" style="display:none">
+    <div class="dd-head">
+      <div>
+        <span class="feat-badge badge-live">● Live on App Store &amp; Google Play</span>
+        <h3>GoGreenMatrix Travel</h3>
+        <p class="sub">Dual-role vehicle rental app for Malaysia</p>
+      </div>
+      <button class="dd-close" type="button" aria-label="Close">&#10005;</button>
+    </div>
+    <div class="dd-body">
+      <h4>What this project is</h4>
+      <p>GoGreenMatrix Travel is a vehicle booking platform I built for Green Matrix Travel Solution Sdn Bhd in Malaysia. Renters search, book and pay for cars, motorcycles, vans and buses, with or without a driver. Owners list their vehicles, verify their documents, manage bookings and track earnings. Two full products live in one codebase, one for each role, and the booking rules have to be right every time.</p>
+      <div class="dd-grid">
+        <div class="dd-mini"><h5>How it is built</h5><ul>
+            <li>Split by role at the top level: renter flows in lib/screens, host flows in lib/host_screen, each with its own navigation, chat and booking screens</li>
+            <li>GetX for state, routing and storage throughout, with a controller next to most screens and named routes in lib/routes</li>
+            <li>Maps and location isolated in lib/screens/map with a controller, a repository and a location model</li>
+            <li>Booking dates use the Syncfusion date range picker, with blocked-date validation in the controller before a range can be saved</li>
+            <li>Host earnings shown with fl_chart bar and line charts on the host dashboard</li>
+          </ul></div>
+        <div class="dd-mini"><h5>Key features</h5><ul>
+            <li>Full renter flow: search, filters, car details, request booking with pickup and drop-off pickers</li>
+            <li>Booking date ranges validated against blocked dates before saving</li>
+            <li>Google Maps pickup location with permission handling, reverse geocoding and recent locations</li>
+            <li>Host dashboard with earnings charts, total earnings and total bookings</li>
+            <li>Photo-based check-in and check-out: up to 8 vehicle photos, verified to exist before they are attached</li>
+            <li>Host listing flow with photo and KYC verification for new vehicles</li>
+          </ul></div>
+      </div>
+      <h4>Real code from the repo</h4>
+      <p>This is the actual production code, not a cleaned-up sample. I picked the parts that carry the product, and I explain what each one does under the code.</p>
+
+      <h4>Booking dates that cannot cross blocked days (Dart)</h4>
+      <div class="code-win">
+        <div class="code-bar"><span class="dot" style="background:#f87171"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#34d399"></span><span class="path">lib/screens/date_screen.dart/date_pick_controller.dart</span><span class="lang">Dart</span><button class="copy" type="button">Copy</button></div>
+        <pre><code data-lang="dart">void onSelectionChanged({required DateRangePickerSelectionChangedArgs args, required Function(bool value) onSelectionChanged}) {
+    if (args.value is PickerDateRange) {
+      final PickerDateRange range = args.value;
+      start = range.startDate;
+      end = range.endDate;
+
+      if (start != null &amp;&amp; end != null) {
+        bool hasBlackout = blackoutDates.any(
+          (blocked) =&gt; blocked.isAfter(start!.subtract(const Duration(days: 1))) &amp;&amp; blocked.isBefore(end!.add(const Duration(days: 1))),
+        );
+
+        if (hasBlackout) {
+          selectionValid = false;
+          Get.snackbar(&quot;Invalid Selection&quot;, &quot;You cannot select across blocked dates&quot;, backgroundColor: Colors.red, colorText: Colors.white);
+        } else {
+          selectionValid = true;
+          onSelectionChanged(true);
+        }
+      }
+      update();
+
+  // ...
+
+  void saveRange() {
+    if (start != null &amp;&amp; end != null &amp;&amp; selectionValid) {
+      startDate = DateFormat(&#x27;dd&#x27;).format(start!);
+      startMonth = DateFormat(&#x27;MM&#x27;).format(start!);
+      startYear = DateFormat(&#x27;yyyy&#x27;).format(start!);
+
+      endDate = DateFormat(&#x27;dd&#x27;).format(end!);
+      endMonth = DateFormat(&#x27;MM&#x27;).format(end!);
+      endYear = DateFormat(&#x27;yyyy&#x27;).format(end!);
+
+      update();</code></pre>
+      </div>
+      <div class="code-note"><p>A rental booking lives or dies on its dates, so this controller validates the range before anything is saved. When the user picks a range in the Syncfusion picker, I check every blocked date against the selection with a one day buffer on both ends, which catches ranges that touch a blocked day at the edges. If the range crosses a blocked date, the selection is marked invalid and the user is told why right away, instead of failing later at checkout. Only a valid range gets formatted and stored, split into day, month and year parts the booking screens and API calls use.</p></div>
+      <h4>Location, reverse geocoding and camera control (Dart)</h4>
+      <div class="code-win">
+        <div class="code-bar"><span class="dot" style="background:#f87171"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#34d399"></span><span class="path">lib/screens/map/map_controller.dart</span><span class="lang">Dart</span><button class="copy" type="button">Copy</button></div>
+        <pre><code data-lang="dart">Position position = await Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.high);
+
+      LatLng newPosition = LatLng(position.latitude, position.longitude);
+      currentPosition.value = newPosition;
+      selectedPosition.value = newPosition;
+
+      await _updateLocationString(newPosition);
+      _updateMapMarker(newPosition);
+
+      // Move map to current location
+      if (mapController != null) {
+        await mapController!.animateCamera(CameraUpdate.newLatLngZoom(newPosition, 15));
+      }
+    } catch (e) {
+      Get.snackbar(
+        &#x27;Error&#x27;,
+        &#x27;Failed to get current location: $e&#x27;,
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: Colors.red,
+        colorText: Colors.white,
+      );
+    } finally {
+
+  // ...
+
+  Future&lt;void&gt; _updateLocationString(LatLng position) async {
+    try {
+      List&lt;Placemark&gt; placemarks = await placemarkFromCoordinates(position.latitude, position.longitude);
+
+      if (placemarks.isNotEmpty) {
+        Placemark place = placemarks[0];
+        String locationStr = &#x27;&#x27;;</code></pre>
+      </div>
+      <div class="code-note"><p>This controller is the location brain of the booking flow. It asks Geolocator for a high accuracy position, writes the result into reactive GetX values so every listening widget updates, then reverse geocodes the coordinates into a readable address for the pickup field. It also moves the map camera to the new position at street level zoom, so the user sees their own area instead of a default map. Permission and service checks run before this in the same controller, with separate messages for denied, permanently denied, and location services switched off, because each one needs a different fix from the user.</p></div>
+      <h4>Screenshots</h4>
+      <div class="dd-shots">
+        <img src="https://raw.githubusercontent.com/erfanworks/gogreenmatrix-travel/main/docs/screenshots/01-find-your-car.jpg" alt="GoGreenMatrix Travel: find your car" loading="lazy">
+        <img src="https://raw.githubusercontent.com/erfanworks/gogreenmatrix-travel/main/docs/screenshots/02-dual-role.jpg" alt="GoGreenMatrix Travel: renter and host roles" loading="lazy">
+        <img src="https://raw.githubusercontent.com/erfanworks/gogreenmatrix-travel/main/docs/screenshots/05-host-dashboard.jpg" alt="GoGreenMatrix Travel: host dashboard" loading="lazy">
+      </div>
+      <h4>Tech stack</h4>
+      <div class="stack-row"><span>Flutter</span><span>Dart</span><span>GetX</span><span>Google Maps</span><span>Geolocator</span><span>Syncfusion DatePicker</span><span>fl_chart</span><span>REST API</span><span>intl</span></div>
+      <div class="dd-links">
+        <a class="btn btn-primary btn-sm" href="https://apps.apple.com/us/app/gogreenmatrix-travel/id6761647571" target="_blank" rel="noopener">App Store</a>
+        <a class="btn btn-ghost btn-sm" href="https://play.google.com/store/apps/details?id=app.GoGreenMatrix" target="_blank" rel="noopener">Google Play</a>
+        <a class="btn btn-ghost btn-sm" href="https://github.com/erfanworks/gogreenmatrix-travel" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </div>
+  <div class="dd-panel" id="dd-lockedin" role="dialog" aria-modal="true" aria-label="Locked In: App Blocker &amp; Focus App technical deep dive" style="display:none">
+    <div class="dd-head">
+      <div>
+        <span class="feat-badge badge-build">◆ My own project</span>
+        <h3>Locked In: App Blocker &amp; Focus App</h3>
+        <p class="sub">App blocker for iOS and Android, built in clean architecture layers</p>
+      </div>
+      <button class="dd-close" type="button" aria-label="Close">&#10005;</button>
+    </div>
+    <div class="dd-body">
+      <h4>What this project is</h4>
+      <p>Locked In is a focus app I am building for iOS and Android. It blocks the apps that distract you, and if you want to quit a session early, a trusted contact has to approve it. I built this one in clean architecture layers on purpose: the Dart side is organised so every feature can be tested on its own, and the iOS shielding runs through a Swift method channel with native expiry handling.</p>
+      <div class="dd-grid">
+        <div class="dd-mini"><h5>How it is built</h5><ul>
+            <li>Each feature split into data, domain and presentation layers, for example lib/features/create_lock with datasources, repositories, entities, use cases, providers and screens</li>
+            <li>Riverpod StateNotifiers hold immutable state and call single-purpose use cases; providers wire the dependency chain</li>
+            <li>Results come back as fpdart Either values, so failures are folded into state instead of thrown through the UI</li>
+            <li>freezed and json_serializable for models, Hive and flutter_secure_storage for local persistence</li>
+            <li>iOS blocking through a FlutterMethodChannel in AppDelegate.swift, backed by ShieldConfig and ShieldMonitor extensions</li>
+            <li>go_router for navigation, get_it and injectable for dependency injection, Dio for networking</li>
+          </ul></div>
+        <div class="dd-mini"><h5>Key features</h5><ul>
+            <li>Per-app lock durations on Android and a timed iOS shield through FamilyControls</li>
+            <li>Custom shield screen with the locked app name, built in a ShieldConfiguration extension</li>
+            <li>Emergency unlock flow with OTP request and verification, in its own feature with use cases</li>
+            <li>Trusted contacts with add, edit and delete flows, backed by remote data sources</li>
+            <li>Shield expiry handled natively through DeviceActivity monitoring, silent push and an app-active fallback</li>
+            <li>Auth with email verification and OTP screens on the same layered pattern</li>
+          </ul></div>
+      </div>
+      <h4>Real code from the repo</h4>
+      <p>This is the actual production code, not a cleaned-up sample. I picked the parts that carry the product, and I explain what each one does under the code.</p>
+
+      <h4>Riverpod notifier driving use cases (Dart)</h4>
+      <div class="code-win">
+        <div class="code-bar"><span class="dot" style="background:#f87171"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#34d399"></span><span class="path">lib/features/create_lock/presentation/providers/create_lock_notifier.dart</span><span class="lang">Dart</span><button class="copy" type="button">Copy</button></div>
+        <pre><code data-lang="dart">Future&lt;void&gt; confirmIosLock() async {
+    if (!state.hasIosSelection) return;
+    state = state.copyWith(status: CreateLockStatus.submitting);
+
+    final result = await _createIosLock(state.iosDurationMinutes);
+    result.fold(
+      (f) =&gt; state = state.copyWith(
+        status: CreateLockStatus.failure,
+        errorMessage: f.message,
+      ),
+      (_) =&gt; state = state.copyWith(
+        status: CreateLockStatus.success,
+        iosSelectedAppCount: 0,
+        iosSelectedCategoryCount: 0,
+      ),
+    );
+  }
+}
+
+// ...
+
+final createLockProvider =
+    StateNotifierProvider.autoDispose&lt;CreateLockNotifier, CreateLockState&gt;(
+      (ref) =&gt; CreateLockNotifier(
+        getApps: ref.read(_getAvailableAppsProvider),
+        createLock: ref.read(_createLockUseCaseProvider),
+        requestIosAuth: ref.read(_requestIosAuthProvider),
+        pickIosApps: ref.read(_pickIosAppsProvider),
+        createIosLock: ref.read(_createIosLockProvider),
+      ),
+    );</code></pre>
+      </div>
+      <div class="code-note"><p>This notifier is where the iOS lock flow lives on the Dart side. It never touches platform APIs directly; it calls use cases like CreateIosLockUseCase and folds the Either result into state, so the screen only ever renders a status and an error message. The provider graph at the bottom wires data source to repository to use case to notifier, which keeps each layer testable on its own. I used autoDispose so the whole create-lock flow tears itself down when the user leaves the screen, instead of holding stale selections in memory.</p></div>
+      <h4>The Swift side of the shield channel (Swift)</h4>
+      <div class="code-win">
+        <div class="code-bar"><span class="dot" style="background:#f87171"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#34d399"></span><span class="path">ios/Runner/AppDelegate.swift</span><span class="lang">Swift</span><button class="copy" type="button">Copy</button></div>
+        <pre><code data-lang="swift">private func lockApps(durationMinutes: Int, result: @escaping FlutterResult) {
+    guard let selection = loadSelection() else {
+      result(FlutterError(code: &quot;NO_SELECTION&quot;, message: &quot;No apps selected&quot;, details: nil))
+      return
+    }
+
+    store.shield.applications = selection.applicationTokens.isEmpty ? nil : selection.applicationTokens
+    store.shield.applicationCategories = selection.categoryTokens.isEmpty
+      ? nil
+      : ShieldSettings.ActivityCategoryPolicy.specific(selection.categoryTokens)
+
+    let now = Date()
+    let end = Calendar.current.date(byAdding: .minute, value: durationMinutes, to: now) ?? now
+
+    // Shared with the silent-push handler so it knows when to clear the shield
+    UserDefaults(suiteName: appGroupId)?.set(end, forKey: lockUntilKey)
+
+    let startComp = Calendar.current.dateComponents([.hour, .minute, .second], from: now)
+    let endComp = Calendar.current.dateComponents([.hour, .minute, .second], from: end)
+    let schedule = DeviceActivitySchedule(
+      intervalStart: startComp,
+      intervalEnd: endComp,
+      repeats: false
+    )
+
+    let deviceActivityCenter = DeviceActivityCenter()
+    do {
+      try deviceActivityCenter.startMonitoring(activityName, during: schedule)
+      result(true)
+    } catch {
+      result(FlutterError(code: &quot;MONITOR_FAILED&quot;, message: error.localizedDescription, details: nil))
+    }
+  }</code></pre>
+      </div>
+      <div class="code-note"><p>When Dart sends lockApps over the method channel, this code applies the shield from the saved FamilyControls selection and schedules a DeviceActivity interval for the lock duration. I store the lock end time in the app group defaults, shared with the rest of the native side, so the shield can be cleared natively when time runs out. That matters because the app may not be running at expiry: a silent push handler and an app-active fallback both call unlockIfExpired, which clears the shield and stops monitoring without Flutter being involved. Errors come back as typed FlutterError codes, so the Dart side can show the right message instead of a generic failure.</p></div>
+      <h4>Screenshots</h4>
+      <div class="dd-shots">
+        <img src="https://raw.githubusercontent.com/erfanworks/locked-in-riverpod/main/docs/screenshots/app-store-ss-1.jpg" alt="Locked In screenshot 1" loading="lazy">
+        <img src="https://raw.githubusercontent.com/erfanworks/locked-in-riverpod/main/docs/screenshots/app-store-ss-3.jpg" alt="Locked In screenshot 3" loading="lazy">
+        <img src="https://raw.githubusercontent.com/erfanworks/locked-in-riverpod/main/docs/screenshots/app-store-ss-5.jpg" alt="Locked In screenshot 5" loading="lazy">
+      </div>
+      <h4>Tech stack</h4>
+      <div class="stack-row"><span>Flutter</span><span>Dart</span><span>Riverpod</span><span>Swift</span><span>FamilyControls</span><span>ManagedSettings</span><span>go_router</span><span>freezed</span><span>Hive</span><span>Firebase</span><span>Stripe</span></div>
+      <div class="dd-links">
+        <a class="btn btn-primary btn-sm" href="https://github.com/erfanworks/locked-in-riverpod" target="_blank" rel="noopener">See the code on GitHub</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var overlay=document.getElementById('ddOverlay');
+  var panels={};
+  document.querySelectorAll('.dd-panel').forEach(function(p){panels[p.id.replace('dd-','')]=p;});
+  var lastFocus=null;
+  function open(id){
+    Object.keys(panels).forEach(function(k){panels[k].style.display=(k===id?'block':'none');});
+    overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');
+    document.body.style.overflow='hidden';lastFocus=document.activeElement;
+    var panel=panels[id];if(panel){panel.scrollTop=0;var c=panel.querySelector('.dd-close');if(c)c.focus();}
+  }
+  function close(){
+    overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');
+    document.body.style.overflow='';if(lastFocus)lastFocus.focus();
+  }
+  document.querySelectorAll('[data-open]').forEach(function(b){
+    b.addEventListener('click',function(e){e.stopPropagation();open(b.getAttribute('data-open'));});
+  });
+  document.querySelectorAll('.feat').forEach(function(card){
+    card.addEventListener('click',function(e){
+      if(e.target.closest('a,button'))return;
+      var b=card.querySelector('[data-open]');if(b)open(b.getAttribute('data-open'));
+    });
+  });
+  overlay.addEventListener('click',function(e){if(e.target===overlay)close();});
+  document.querySelectorAll('.dd-close').forEach(function(b){b.addEventListener('click',close);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&overlay.classList.contains('open'))close();});
+  document.querySelectorAll('.code-bar .copy').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var code=btn.closest('.code-win').querySelector('code').innerText;
+      if(navigator.clipboard)navigator.clipboard.writeText(code).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy';},1600);});
+    });
+  });
+  // tiny syntax highlighter for Swift and Dart
+  var KW={swift:'import class struct enum extension func var let return if else guard switch case default for while in do catch throw throws try await async self Self nil true false private public internal fileprivate static final override init deinit protocol typealias where some any weak lazy mutating inout defer break continue fallthrough',dart:'import class extends implements with mixin enum typedef void int double num bool String var final const late static return if else switch case default for while do break continue try catch finally throw rethrow new this super null true false async await yield required override get set abstract factory external'};
+  function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  document.querySelectorAll('pre code[data-lang]').forEach(function(el){
+    var lang=el.getAttribute('data-lang');var kw=(KW[lang]||'').split(' ');
+    var src=el.textContent;var out='';var i=0;
+    var re=/(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|(\b\d[\w.]*\b)|([A-Za-z_$][\w$]*)|(\s+)|([\s\S])/g;
+    var m;
+    while((m=re.exec(src))){
+      if(m[1])out+='<span class="tok-c">'+esc(m[1])+'</span>';
+      else if(m[2])out+='<span class="tok-s">'+esc(m[2])+'</span>';
+      else if(m[3])out+='<span class="tok-n">'+esc(m[3])+'</span>';
+      else if(m[4]){
+        var w=m[4];
+        if(kw.indexOf(w)>-1)out+='<span class="tok-k">'+esc(w)+'</span>';
+        else if(/^[A-Z]/.test(w))out+='<span class="tok-t">'+esc(w)+'</span>';
+        else if(src[re.lastIndex]==='(')out+='<span class="tok-f">'+esc(w)+'</span>';
+        else out+=esc(w);
+      }
+      else out+=esc(m[0]);
+    }
+    el.innerHTML=out;
+  });
 })();
 </script>
 </body>
