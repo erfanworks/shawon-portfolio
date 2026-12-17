@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -20,7 +20,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2302569B'/%3E%3Cpath d='M18 14h28l-7 9H25l-4 6h15l-6 8H20l-8 13h10l10-16h8l6-8H31l3-4h12z' fill='%2313B9FD'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.remove("no-js")</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Md. Erfan Hasnat","jobTitle":"Flutter Developer","url":"https://erfanworks.pages.dev/","email":"ahshawon777@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Dhaka","addressCountry":"BD"},"sameAs":["https://github.com/erfanworks","https://www.linkedin.com/in/erfan-hasnat-shawon-6471b238a"],"knowsAbout":["Flutter","Dart","iOS Development","Android Development","NFC","Apple FamilyControls","ManagedSettings","Firebase","Stripe","Riverpod","BLoC","GetX"]}
 </script>
@@ -195,7 +196,8 @@ footer{margin-top:96px;border-top:1px solid var(--border);padding:34px 0 44px}
 .foot .links{display:flex;gap:18px}
 .foot a:hover{color:var(--flutter)}
 /* reveal */
-.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .55s ease,transform .55s ease}
+.no-js .reveal{opacity:1;transform:none}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.eyebrow .dot{animation:none}}
 /* responsive */
@@ -410,9 +412,9 @@ footer{margin-top:96px;border-top:1px solid var(--border);padding:34px 0 44px}
           </div>
         </div>
         <div class="feat-media" aria-label="Focus Key screenshots">
-          <div class="phone"><img src="https://raw.githubusercontent.com/erfanworks/focus-key-nfc-app/main/focuskey-appstore-01.jpg" alt="Focus Key app screenshot 1" loading="lazy"></div>
-          <div class="phone mid"><img src="https://raw.githubusercontent.com/erfanworks/focus-key-nfc-app/main/focuskey-appstore-02.jpg" alt="Focus Key app screenshot 2" loading="lazy"></div>
-          <div class="phone"><img src="https://raw.githubusercontent.com/erfanworks/focus-key-nfc-app/main/focuskey-appstore-03.jpg" alt="Focus Key app screenshot 3" loading="lazy"></div>
+          <div class="phone"><img src="assets/focuskey-01.jpg" alt="Focus Key app screenshot 1" loading="lazy" decoding="async"></div>
+          <div class="phone mid"><img src="assets/focuskey-02.jpg" alt="Focus Key app screenshot 2" loading="lazy" decoding="async"></div>
+          <div class="phone"><img src="assets/focuskey-03.jpg" alt="Focus Key app screenshot 3" loading="lazy" decoding="async"></div>
         </div>
       </article>
 
@@ -437,9 +439,9 @@ footer{margin-top:96px;border-top:1px solid var(--border);padding:34px 0 44px}
           </div>
         </div>
         <div class="feat-media" aria-label="GoGreenMatrix Travel screenshots">
-          <div class="phone"><img src="https://raw.githubusercontent.com/erfanworks/gogreenmatrix-travel/main/docs/screenshots/01-find-your-car.jpg" alt="GoGreenMatrix Travel: find your car" loading="lazy"></div>
-          <div class="phone mid"><img src="https://raw.githubusercontent.com/erfanworks/gogreenmatrix-travel/main/docs/screenshots/02-dual-role.jpg" alt="GoGreenMatrix Travel: dual role renter and host" loading="lazy"></div>
-          <div class="phone"><img src="https://raw.githubusercontent.com/erfanworks/gogreenmatrix-travel/main/docs/screenshots/05-host-dashboard.jpg" alt="GoGreenMatrix Travel: host dashboard" loading="lazy"></div>
+          <div class="phone"><img src="assets/gogreen-01.jpg" alt="GoGreenMatrix Travel: find your car" loading="lazy" decoding="async"></div>
+          <div class="phone mid"><img src="assets/gogreen-02.jpg" alt="GoGreenMatrix Travel: dual role renter and host" loading="lazy" decoding="async"></div>
+          <div class="phone"><img src="assets/gogreen-05.jpg" alt="GoGreenMatrix Travel: host dashboard" loading="lazy" decoding="async"></div>
         </div>
       </article>
 
@@ -462,9 +464,9 @@ footer{margin-top:96px;border-top:1px solid var(--border);padding:34px 0 44px}
           </div>
         </div>
         <div class="feat-media" aria-label="Locked In screenshots">
-          <div class="phone"><img src="https://raw.githubusercontent.com/erfanworks/locked-in-riverpod/main/docs/screenshots/app-store-ss-1.jpg" alt="Locked In app screenshot 1" loading="lazy"></div>
-          <div class="phone mid"><img src="https://raw.githubusercontent.com/erfanworks/locked-in-riverpod/main/docs/screenshots/app-store-ss-3.jpg" alt="Locked In app screenshot 3" loading="lazy"></div>
-          <div class="phone"><img src="https://raw.githubusercontent.com/erfanworks/locked-in-riverpod/main/docs/screenshots/app-store-ss-5.jpg" alt="Locked In app screenshot 5" loading="lazy"></div>
+          <div class="phone"><img src="assets/lockedin-01.jpg" alt="Locked In app screenshot 1" loading="lazy" decoding="async"></div>
+          <div class="phone mid"><img src="assets/lockedin-03.jpg" alt="Locked In app screenshot 3" loading="lazy" decoding="async"></div>
+          <div class="phone"><img src="assets/lockedin-05.jpg" alt="Locked In app screenshot 5" loading="lazy" decoding="async"></div>
         </div>
       </article>
 
@@ -761,6 +763,7 @@ footer{margin-top:96px;border-top:1px solid var(--border);padding:34px 0 44px}
     entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
   },{threshold:.12});
   document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+  setTimeout(function(){document.querySelectorAll('.reveal:not(.in)').forEach(function(el){var r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add('in');});},1200);
   // animated counters
   function animate(el){
     var target=+el.getAttribute('data-count'),start=null,dur=1400;
@@ -818,7 +821,7 @@ footer{margin-top:96px;border-top:1px solid var(--border);padding:34px 0 44px}
       <div class="lockflow">
         <div class="lock-card">
           <h5>1. The physical NFC key</h5>
-          <div class="nfc-photo"><img src="assets/focuskey-nfc-key.jpg" alt="The real Focus Key NFC key, a metal key-shaped tag" loading="lazy"></div>
+          <div class="nfc-photo"><img src="assets/focuskey-nfc-key.jpg" alt="The real Focus Key NFC key, a metal key-shaped tag" loading="lazy" decoding="async"></div>
           <p>Unlocking is a physical action, not a button. This key is an NFC tag paired to the account. When you tap it on the phone, the app reads the tag UID and matches it against the paired key, and only then clears the shield. Leaving the key in another room is the whole point: quitting takes real effort, so most sessions survive the moment of weakness.</p>
         </div>
         <div class="lock-card">
@@ -959,9 +962,9 @@ footer{margin-top:96px;border-top:1px solid var(--border);padding:34px 0 44px}
       <div class="code-note"><p>Every time an app comes to the foreground, the accessibility service gets an event with its package name and runs this check. The locked list lives in an in-memory cache that a SharedPreferences listener keeps fresh, so the check itself is instant and the shield appears before the user can do anything in the locked app. The shield is a TYPE_ACCESSIBILITY_OVERLAY window drawn by WindowManager, and a 400ms UsageStats polling loop covers the cases where an accessibility event never arrives. When a break ends while the user is still sitting inside a locked app, the preference change re-runs this same check against the current foreground package, so the shield comes back on its own.</p></div>
       <h4>Screenshots</h4>
       <div class="dd-shots">
-        <img src="https://raw.githubusercontent.com/erfanworks/focus-key-nfc-app/main/focuskey-appstore-01.jpg" alt="Focus Key screenshot 1" loading="lazy">
-        <img src="https://raw.githubusercontent.com/erfanworks/focus-key-nfc-app/main/focuskey-appstore-02.jpg" alt="Focus Key screenshot 2" loading="lazy">
-        <img src="https://raw.githubusercontent.com/erfanworks/focus-key-nfc-app/main/focuskey-appstore-03.jpg" alt="Focus Key screenshot 3" loading="lazy">
+        <img src="assets/focuskey-01.jpg" alt="Focus Key screenshot 1" loading="lazy" decoding="async">
+        <img src="assets/focuskey-02.jpg" alt="Focus Key screenshot 2" loading="lazy" decoding="async">
+        <img src="assets/focuskey-03.jpg" alt="Focus Key screenshot 3" loading="lazy" decoding="async">
       </div>
       <h4>Tech stack</h4>
       <div class="stack-row"><span>Flutter</span><span>Dart</span><span>Swift</span><span>FamilyControls</span><span>ManagedSettings</span><span>DeviceActivity</span><span>GetX</span><span>nfc_manager</span><span>Firebase</span><span>Dio</span></div>
@@ -1082,9 +1085,9 @@ footer{margin-top:96px;border-top:1px solid var(--border);padding:34px 0 44px}
       <div class="code-note"><p>This controller is the location brain of the booking flow. It asks Geolocator for a high accuracy position, writes the result into reactive GetX values so every listening widget updates, then reverse geocodes the coordinates into a readable address for the pickup field. It also moves the map camera to the new position at street level zoom, so the user sees their own area instead of a default map. Permission and service checks run before this in the same controller, with separate messages for denied, permanently denied, and location services switched off, because each one needs a different fix from the user.</p></div>
       <h4>Screenshots</h4>
       <div class="dd-shots">
-        <img src="https://raw.githubusercontent.com/erfanworks/gogreenmatrix-travel/main/docs/screenshots/01-find-your-car.jpg" alt="GoGreenMatrix Travel: find your car" loading="lazy">
-        <img src="https://raw.githubusercontent.com/erfanworks/gogreenmatrix-travel/main/docs/screenshots/02-dual-role.jpg" alt="GoGreenMatrix Travel: renter and host roles" loading="lazy">
-        <img src="https://raw.githubusercontent.com/erfanworks/gogreenmatrix-travel/main/docs/screenshots/05-host-dashboard.jpg" alt="GoGreenMatrix Travel: host dashboard" loading="lazy">
+        <img src="assets/gogreen-01.jpg" alt="GoGreenMatrix Travel: find your car" loading="lazy" decoding="async">
+        <img src="assets/gogreen-02.jpg" alt="GoGreenMatrix Travel: renter and host roles" loading="lazy" decoding="async">
+        <img src="assets/gogreen-05.jpg" alt="GoGreenMatrix Travel: host dashboard" loading="lazy" decoding="async">
       </div>
       <h4>Tech stack</h4>
       <div class="stack-row"><span>Flutter</span><span>Dart</span><span>GetX</span><span>Google Maps</span><span>Geolocator</span><span>Syncfusion DatePicker</span><span>fl_chart</span><span>REST API</span><span>intl</span></div>
@@ -1204,9 +1207,9 @@ final createLockProvider =
       <div class="code-note"><p>When Dart sends lockApps over the method channel, this code applies the shield from the saved FamilyControls selection and schedules a DeviceActivity interval for the lock duration. I store the lock end time in the app group defaults, shared with the rest of the native side, so the shield can be cleared natively when time runs out. That matters because the app may not be running at expiry: a silent push handler and an app-active fallback both call unlockIfExpired, which clears the shield and stops monitoring without Flutter being involved. Errors come back as typed FlutterError codes, so the Dart side can show the right message instead of a generic failure.</p></div>
       <h4>Screenshots</h4>
       <div class="dd-shots">
-        <img src="https://raw.githubusercontent.com/erfanworks/locked-in-riverpod/main/docs/screenshots/app-store-ss-1.jpg" alt="Locked In screenshot 1" loading="lazy">
-        <img src="https://raw.githubusercontent.com/erfanworks/locked-in-riverpod/main/docs/screenshots/app-store-ss-3.jpg" alt="Locked In screenshot 3" loading="lazy">
-        <img src="https://raw.githubusercontent.com/erfanworks/locked-in-riverpod/main/docs/screenshots/app-store-ss-5.jpg" alt="Locked In screenshot 5" loading="lazy">
+        <img src="assets/lockedin-01.jpg" alt="Locked In screenshot 1" loading="lazy" decoding="async">
+        <img src="assets/lockedin-03.jpg" alt="Locked In screenshot 3" loading="lazy" decoding="async">
+        <img src="assets/lockedin-05.jpg" alt="Locked In screenshot 5" loading="lazy" decoding="async">
       </div>
       <h4>Tech stack</h4>
       <div class="stack-row"><span>Flutter</span><span>Dart</span><span>Riverpod</span><span>Swift</span><span>FamilyControls</span><span>ManagedSettings</span><span>go_router</span><span>freezed</span><span>Hive</span><span>Firebase</span><span>Stripe</span></div>
