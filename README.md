@@ -1,6 +1,6 @@
 # Shawon Portfolio
 
-**Personal portfolio website of Md. Erfan Hasnat — Flutter Developer.**
+**My personal portfolio website. I'm Md. Erfan Hasnat, a Flutter developer in Dhaka, Bangladesh.**
 
 🌐 Live: https://shawon-flutter.vercel.app
 
@@ -11,16 +11,16 @@
 
 ## Overview
 
-The source of my personal portfolio website — a single-page site presenting my Flutter development work: production projects, technical skills, experience, and contact options for clients and collaborators.
+This repo holds the source of my portfolio website. It's a single-page site. It shows my Flutter work, my skills, my experience, and how to contact me. I made it for clients and collaborators who want to see what I've built.
 
 ## What's Inside
 
-- **Hero & about** — introduction, core stack, and availability
-- **Experience** — work history and internship background
-- **Production projects** — featured client apps with highlights and tech tags
-- **Skills** — languages, state management, architecture, backend, and integrations
-- **Education & strengths** — background, leadership, and languages
-- **Contact** — direct email, LinkedIn, GitHub, and phone
+- **Hero & about** - introduction, core stack, and availability
+- **Experience** - work history and internship background
+- **Production projects** - featured client apps with highlights and tech tags
+- **Skills** - languages, state management, architecture, backend, and integrations
+- **Education & strengths** - background, leadership, and languages
+- **Contact** - direct email, LinkedIn, GitHub, and phone
 
 ## Tech
 
@@ -34,4 +34,4 @@ The source of my personal portfolio website — a single-page site presenting my
 
 ## License
 
-This project is licensed under the MIT License — see [LICENSE](LICENSE) for details.
+This project is licensed under the MIT License - see [LICENSE](LICENSE) for details.
