@@ -261,6 +261,27 @@ footer{margin-top:96px;border-top:1px solid var(--border);padding:34px 0 44px}
 .dd-shots img{width:100%;border-radius:14px;border:1px solid var(--border);display:block}
 .dd-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 @media(max-width:720px){.dd-grid{grid-template-columns:1fr}.dd-body{padding:20px 18px 28px}.dd-head{padding:20px 18px 14px}.dd-shots{grid-template-columns:repeat(3,1fr);gap:8px}.code-win pre{font-size:.74rem}}
+
+/* ---------- lock in real life visuals ---------- */
+.flow-strip{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0 20px;font-size:.86rem;font-weight:600;color:var(--muted)}
+.flow-strip .step{background:rgba(148,163,184,.07);border:1px solid var(--border);border-radius:999px;padding:6px 13px;color:var(--text)}
+.flow-strip .arr{color:var(--flutter);font-weight:800}
+.lockflow{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:8px 0 6px}
+.lock-card{background:rgba(148,163,184,.04);border:1px solid var(--border);border-radius:16px;padding:18px}
+.lock-card h5{font-size:.95rem;font-weight:800;margin-bottom:12px;letter-spacing:-.01em}
+.lock-card p{font-size:.9rem;margin:12px 0 0}
+.phone-mock{position:relative;aspect-ratio:9/17.5;border-radius:30px;border:1px solid var(--border2);background:linear-gradient(180deg,#141414,#0a0a0a);overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px 16px;box-shadow:inset 0 0 0 5px #000,0 18px 40px -18px rgba(0,0,0,.7)}
+.phone-mock::before{content:"";position:absolute;top:9px;left:50%;transform:translateX(-50%);width:34%;height:5px;border-radius:99px;background:rgba(255,255,255,.18)}
+.phone-mock .hg{width:44px;height:44px;margin-bottom:18px}
+.phone-mock .t{font-size:1.28rem;font-weight:800;color:#fff;letter-spacing:-.01em}
+.phone-mock .d{font-size:.86rem;color:#a7b0bf;margin-top:8px;line-height:1.5}
+.phone-mock .acts{position:absolute;left:16px;right:16px;bottom:18px;display:grid;gap:9px}
+.phone-mock .b1{background:linear-gradient(92deg,#19b6f5,#0ea5e9);color:#fff;font-weight:700;border-radius:999px;padding:12px;font-size:.92rem}
+.phone-mock .b2{background:rgba(255,255,255,.09);color:#dbe4f3;font-weight:600;border-radius:999px;padding:11px;font-size:.9rem}
+.nfc-photo{aspect-ratio:9/17.5;border-radius:30px;overflow:hidden;border:1px solid var(--border2);box-shadow:0 18px 40px -18px rgba(0,0,0,.7)}
+.nfc-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.visual-note{font-size:.82rem;color:var(--muted2);margin-top:10px}
+@media(max-width:820px){.lockflow{grid-template-columns:1fr}.phone-mock,.nfc-photo{max-width:300px;margin:0 auto;width:100%}}
 </style>
 </head>
 <body>
@@ -788,6 +809,38 @@ footer{margin-top:96px;border-top:1px solid var(--border);padding:34px 0 44px}
             <li>Push notifications and reminders through Firebase Messaging</li>
           </ul></div>
       </div>
+
+      <h4>The lock in real life</h4>
+      <p>This is what the user actually sees. The same focus session runs on two completely different native engines, because iOS and Android give you very different tools for blocking apps. I built both.</p>
+      <div class="flow-strip"><span class="step">Start a session</span><span class="arr">&rarr;</span><span class="step">Shield goes on</span><span class="arr">&rarr;</span><span class="step">Open a locked app</span><span class="arr">&rarr;</span><span class="step">Shield screen</span><span class="arr">&rarr;</span><span class="step">Tap the NFC key</span><span class="arr">&rarr;</span><span class="step">Unlocked</span></div>
+      <div class="lockflow">
+        <div class="lock-card">
+          <h5>1. The physical NFC key</h5>
+          <div class="nfc-photo"><img src="assets/focuskey-nfc-key.jpg" alt="The real Focus Key NFC key, a metal key-shaped tag" loading="lazy"></div>
+          <p>Unlocking is a physical action, not a button. This key is an NFC tag paired to the account. When you tap it on the phone, the app reads the tag UID and matches it against the paired key, and only then clears the shield. Leaving the key in another room is the whole point: quitting takes real effort, so most sessions survive the moment of weakness.</p>
+        </div>
+        <div class="lock-card">
+          <h5>2. The iOS shield screen</h5>
+          <div class="phone-mock" role="img" aria-label="iOS shield screen: Restricted. You cannot use Better Habits because it is restricted.">
+            <svg class="hg" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 2h12v3.2c0 2.1-1 3.9-2.6 5L12 12.4 8.6 10.2C7 9.1 6 7.3 6 5.2V2Z" fill="#2f7df6"/><path d="M6 22h12v-3.2c0-2.1-1-3.9-2.6-5L12 11.6l-3.4 2.2C7 14.9 6 16.7 6 18.8V22Z" fill="#2f7df6" opacity=".55"/><path d="M9.2 19.4 12 16.8l2.8 2.6H9.2Z" fill="#0b1220"/></svg>
+            <div class="t">Restricted</div>
+            <div class="d">You cannot use Better Habits because it is restricted.</div>
+            <div class="acts"><div class="b1">OK</div></div>
+          </div>
+          <p>On iOS, this screen is not drawn by my app. It is a ShieldConfiguration extension that iOS itself presents over the locked app, from the ManagedSettings shield I applied in Swift. Flutter does not even need to be running, and there is no way around it from inside the locked app. Tapping OK sends you straight back out.</p>
+        </div>
+        <div class="lock-card">
+          <h5>3. The Android shield screen</h5>
+          <div class="phone-mock" role="img" aria-label="Android shield screen: App Locked. This is a FocusKey lock app.">
+            <svg class="hg" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 2h12v3.2c0 2.1-1 3.9-2.6 5L12 12.4 8.6 10.2C7 9.1 6 7.3 6 5.2V2Z" fill="#f97316"/><path d="M6 22h12v-3.2c0-2.1-1-3.9-2.6-5L12 11.6l-3.4 2.2C7 14.9 6 16.7 6 18.8V22Z" fill="#fbbf24" opacity=".8"/></svg>
+            <div class="t">App Locked</div>
+            <div class="d">This is a FocusKey lock app</div>
+            <div class="acts"><div class="b1">Got It</div><div class="b2">Close</div></div>
+          </div>
+          <p>Android has no ManagedSettings, so I built the equivalent myself in Kotlin. An AccessibilityService watches which app comes to the foreground, checks it against an in-memory cache of locked packages, and draws this full-screen shield as a WindowManager overlay. A UsageStats polling loop runs as a fallback, so the shield still appears even if an accessibility event is missed.</p>
+        </div>
+      </div>
+      <p class="visual-note">The key photo is my real paired NFC key, cleaned up. The two shield screens are clean recreations of the exact screens the app shows on iOS and Android.</p>
       <h4>Real code from the repo</h4>
       <p>This is the actual production code, not a cleaned-up sample. I picked the parts that carry the product, and I explain what each one does under the code.</p>
 
@@ -864,6 +917,44 @@ footer{margin-top:96px;border-top:1px solid var(--border);padding:34px 0 44px}
           }</code></pre>
       </div>
       <div class="code-note"><p>This is the unlock path of the whole product: the user taps a physical NFC tag and the app has to turn that tap into one stable ID. Different tag families expose their identifier under different keys, so I check ndef, nfca, mifare, nfcb, nfcf and nfcv in order instead of assuming one format. I convert the raw bytes to plain uppercase hex because that is the format the backend stores, so pairing and unlocking always compare the same string. The session also polls both ISO 14443 and ISO 15693 tags, which covers the common sticker and card types a user might buy.</p></div>
+
+      <h4>Android: catching the locked app in Kotlin</h4>
+      <div class="code-win">
+        <div class="code-bar"><span class="dot" style="background:#f87171"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#34d399"></span><span class="path">android/.../AppLockAccessibilityService.kt</span><span class="lang">Kotlin</span><button class="copy" type="button">Copy</button></div>
+        <pre><code data-lang="kotlin">    override fun onAccessibilityEvent(event: AccessibilityEvent?) {
+        val pkg = event?.packageName?.toString() ?: return
+        val type = event.eventType
+        currentForegroundPackage = pkg
+        if (type == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED ||
+            type == AccessibilityEvent.TYPE_WINDOWS_CHANGED
+        ) {
+            processLockCheck(pkg)
+        }
+    }
+
+    private fun processLockCheck(packageName: String) {
+        // Ignore our own app, and drop the shield on launcher / system UI
+        if (packageName == applicationContext.packageName) return
+        if (packageName == &quot;com.android.systemui&quot; ||
+            packageName.contains(&quot;launcher&quot;) ||
+            packageName.contains(&quot;settings&quot;)
+        ) {
+            if (currentShieldView != null) removeShieldOverlay()
+            return
+        }
+        if (!cachedIsLockActive) {
+            if (currentShieldView != null) removeShieldOverlay()
+            return
+        }
+        // In-memory cache, so this check is effectively instant
+        if (cachedLockedApps.contains(packageName)) {
+            showShieldOverlay(packageName)
+        } else if (currentShieldView != null) {
+            removeShieldOverlay()
+        }
+    }</code></pre>
+      </div>
+      <div class="code-note"><p>Every time an app comes to the foreground, the accessibility service gets an event with its package name and runs this check. The locked list lives in an in-memory cache that a SharedPreferences listener keeps fresh, so the check itself is instant and the shield appears before the user can do anything in the locked app. The shield is a TYPE_ACCESSIBILITY_OVERLAY window drawn by WindowManager, and a 400ms UsageStats polling loop covers the cases where an accessibility event never arrives. When a break ends while the user is still sitting inside a locked app, the preference change re-runs this same check against the current foreground package, so the shield comes back on its own.</p></div>
       <h4>Screenshots</h4>
       <div class="dd-shots">
         <img src="https://raw.githubusercontent.com/erfanworks/focus-key-nfc-app/main/focuskey-appstore-01.jpg" alt="Focus Key screenshot 1" loading="lazy">
@@ -1158,7 +1249,7 @@ final createLockProvider =
     });
   });
   // tiny syntax highlighter for Swift and Dart
-  var KW={swift:'import class struct enum extension func var let return if else guard switch case default for while in do catch throw throws try await async self Self nil true false private public internal fileprivate static final override init deinit protocol typealias where some any weak lazy mutating inout defer break continue fallthrough',dart:'import class extends implements with mixin enum typedef void int double num bool String var final const late static return if else switch case default for while do break continue try catch finally throw rethrow new this super null true false async await yield required override get set abstract factory external'};
+  var KW={kotlin:'package import class object interface fun val var return if else when for while do break continue try catch finally throw this super null true false override private protected public internal open final abstract lateinit companion init constructor by lazy suspend',swift:'import class struct enum extension func var let return if else guard switch case default for while in do catch throw throws try await async self Self nil true false private public internal fileprivate static final override init deinit protocol typealias where some any weak lazy mutating inout defer break continue fallthrough',dart:'import class extends implements with mixin enum typedef void int double num bool String var final const late static return if else switch case default for while do break continue try catch finally throw rethrow new this super null true false async await yield required override get set abstract factory external'};
   function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
   document.querySelectorAll('pre code[data-lang]').forEach(function(el){
     var lang=el.getAttribute('data-lang');var kw=(KW[lang]||'').split(' ');
