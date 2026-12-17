@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unlocking an app with an NFC key - Md. Erfan Hasnat</title>
+<meta name="description" content="How Focus Key pairs a physical NFC key and reads its UID across tag types and platforms, plus the scanning details users actually feel.">
+<link rel="canonical" href="https://erfanworks.pages.dev/blog/unlocking-an-app-with-an-nfc-key.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Unlocking an app with an NFC key">
+<meta property="og:description" content="How Focus Key pairs a physical NFC key and reads its UID across tag types and platforms, plus the scanning details users actually feel.">
+<meta property="og:url" content="https://erfanworks.pages.dev/blog/unlocking-an-app-with-an-nfc-key.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#05070d;--panel:#0b101c;--border:rgba(148,163,184,.16);--text:#e8eef7;--muted:#9fb0c3;--flutter:#13B9FD;--flutter2:#02569B;--font:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.75;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--border);padding:18px 0}
+header .wrap{display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:800;color:var(--text);text-decoration:none}
+.logo small{display:block;font-size:.66rem;font-weight:600;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
+.back{color:var(--flutter);text-decoration:none;font-weight:600;font-size:.92rem}
+main{padding:56px 0 40px}
+.kicker{font-family:var(--mono);color:var(--flutter);font-size:.82rem;letter-spacing:.08em;text-transform:uppercase}
+h1{font-size:2.3rem;line-height:1.15;letter-spacing:-.02em;margin:14px 0 12px}
+.meta{color:var(--muted);font-size:.92rem;margin-bottom:36px}
+h2{font-size:1.45rem;margin:38px 0 12px;letter-spacing:-.01em}
+p{margin:0 0 16px;color:#d5deea}
+ul{margin:0 0 16px 22px;color:#d5deea}
+li{margin-bottom:8px}
+code{font-family:var(--mono);font-size:.88em;background:rgba(19,185,253,.1);padding:2px 6px;border-radius:6px}
+pre{background:#070b14;border:1px solid var(--border);border-radius:14px;padding:18px;overflow-x:auto;margin:0 0 20px}
+pre code{background:none;padding:0;font-size:.85rem;line-height:1.6;color:#c9d8ea}
+a{color:var(--flutter)}
+.cta{margin-top:48px;background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:28px}
+.cta h2{margin-top:0}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--flutter2),#013a68);color:#fff;font-weight:700;padding:12px 22px;border-radius:12px;text-decoration:none;margin-top:8px}
+footer{border-top:1px solid var(--border);padding:26px 0;color:var(--muted);font-size:.9rem}
+@media(max-width:640px){h1{font-size:1.8rem}}</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="../">Erfan Hasnat<small>Flutter Developer</small></a>
+<a class="back" href="../#writing">All writing</a>
+</div></header>
+<main><div class="wrap">
+<p class="kicker">// Writing</p>
+<h1>Unlocking an app with an NFC key</h1>
+<p class="meta">Md. Erfan Hasnat · 17 December 2026 · 4 min read</p>
+<p>Focus Key is a focus app with a simple idea: when you start a session, your distracting apps get locked, and the only way to end the session early is to tap a physical NFC key. The key can live in another room, so unlocking takes a walk instead of a tap. That small bit of friction is the whole product.</p>
+<p>This post is about the NFC side: how the app reads the key, how pairing works, and the small things that matter if you build something similar.</p>
+<h2>Reading a tag is the easy part</h2>
+<p>On both iOS and Android, reading an NFC tag from Flutter is a solved problem. You start a session, the system shows its scanning UI, and you get the tag back. The interesting part is what you do with it.</p>
+<p>Every NFC tag has a unique ID, the UID. Different tag types expose it in different places, so the reader has to check each technology the tag reports and pull the ID out of whichever one has it:</p>
+<pre><code>String? extractUid(NfcTag tag) {
+  final data = tag.data;
+  for (final key in ['ndef', 'nfca', 'mifare', 'nfcb', 'nfcf', 'nfcv']) {
+    final id = data[key]?['identifier'];
+    if (id is List) {
+      return id.map((b) =&gt; b.toRadixString(16).padLeft(2, '0'))
+               .join().toUpperCase();
+    }
+  }
+  return null;
+}</code></pre>
+<p>Two details in that snippet took real debugging. First, the identifier comes back as raw bytes, and the format has to match everywhere: the same tag must produce the same string at pairing time and at unlock time, on both platforms. Uppercase hex with zero-padding sounds trivial until one platform gives you <code>A3F</code> and the other gives you <code>0A3F</code> for the same key. Second, not every tag reports the same keys. A cheap sticker tag and a metal key-shaped tag answer differently, so checking one technology only works until a user buys a different tag.</p>
+<h2>Pairing: whose key is it?</h2>
+<p>Pairing is simple on purpose. The user taps their key once, the app stores the UID against their account, and from then on only that UID ends a session. I do not write anything to the tag itself. Writing to tags sounds clever, but tags get locked, corrupted, or written by other apps. The UID is burned in at the factory and cannot change, which is exactly what you want for a physical key.</p>
+<p>The honest trade-off: a UID can be cloned with the right hardware. For a focus app, that is fine. The person you are protecting the session from is yourself at 1 a.m., and you are not going to clone your own key. If you were building door access or payments, you would need cryptographic tags and a different design.</p>
+<h2>The parts users actually feel</h2>
+<ul>
+<li><strong>Scanning feedback.</strong> NFC on phones is picky about position. The antenna is in a different spot on every model. A clear "hold your key here" state, and a success vibration the moment the tag reads, saves a lot of frustrated tapping.</li>
+<li><strong>Session timeouts.</strong> The system scanning sheet closes itself after a while. If the user is walking to another room to get the key, the session should not die before they arrive. I restart the session quietly if it times out without a read.</li>
+<li><strong>Wrong key.</strong> If someone taps a bank card or a different tag, the app should say "that is not your key" and keep waiting, not cancel the whole unlock.</li>
+<li><strong>No NFC on the device.</strong> Some Android phones still ship without NFC. The app has to detect that up front and offer a fallback, not fail at unlock time when the user is locked out of their own apps.</li>
+</ul>
+<h2>Why physical works</h2>
+<p>Software-only focus apps have a basic problem: the same phone that locks you out also holds the unlock button. A physical key moves the unlock decision to a different place and a calmer moment. The tech behind it is not complicated. Reading a UID is a few lines of code. The product value is in the pairing, the feedback, and making sure the tap works first time, every time.</p>
+<p>Focus Key is live on the <a href="https://apps.apple.com/app/focus-key-stay-focused/id6775448452">App Store</a> and <a href="https://play.google.com/store/apps/details?id=com.focuskey.myapp">Google Play</a>. If you want NFC in your app, for unlocking, check-ins, or hardware pairing, <a href="../#contact">get in touch</a>.</p>
+<div class="cta">
+<h2>Building something like this?</h2>
+<p>I build Flutter apps with native parts like Screen Time controls, NFC and payments, and I handle the store releases too.</p>
+<a class="btn" href="../#contact">Start a project</a>
+</div>
+</div></main>
+<footer><div class="wrap">© 2026 Md. Erfan Hasnat · Flutter Developer · Dhaka, Bangladesh</div></footer>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How app blocking works on iOS - Md. Erfan Hasnat</title>
+<meta name="description" content="FamilyControls, ManagedSettings and DeviceActivity explained from building Focus Key: shields, tokens, the 15-minute schedule problem, and the limits to plan around.">
+<link rel="canonical" href="https://erfanworks.pages.dev/blog/how-app-blocking-works-on-ios.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How app blocking works on iOS">
+<meta property="og:description" content="FamilyControls, ManagedSettings and DeviceActivity explained from building Focus Key: shields, tokens, the 15-minute schedule problem, and the limits to plan around.">
+<meta property="og:url" content="https://erfanworks.pages.dev/blog/how-app-blocking-works-on-ios.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#05070d;--panel:#0b101c;--border:rgba(148,163,184,.16);--text:#e8eef7;--muted:#9fb0c3;--flutter:#13B9FD;--flutter2:#02569B;--font:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.75;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--border);padding:18px 0}
+header .wrap{display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:800;color:var(--text);text-decoration:none}
+.logo small{display:block;font-size:.66rem;font-weight:600;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
+.back{color:var(--flutter);text-decoration:none;font-weight:600;font-size:.92rem}
+main{padding:56px 0 40px}
+.kicker{font-family:var(--mono);color:var(--flutter);font-size:.82rem;letter-spacing:.08em;text-transform:uppercase}
+h1{font-size:2.3rem;line-height:1.15;letter-spacing:-.02em;margin:14px 0 12px}
+.meta{color:var(--muted);font-size:.92rem;margin-bottom:36px}
+h2{font-size:1.45rem;margin:38px 0 12px;letter-spacing:-.01em}
+p{margin:0 0 16px;color:#d5deea}
+ul{margin:0 0 16px 22px;color:#d5deea}
+li{margin-bottom:8px}
+code{font-family:var(--mono);font-size:.88em;background:rgba(19,185,253,.1);padding:2px 6px;border-radius:6px}
+pre{background:#070b14;border:1px solid var(--border);border-radius:14px;padding:18px;overflow-x:auto;margin:0 0 20px}
+pre code{background:none;padding:0;font-size:.85rem;line-height:1.6;color:#c9d8ea}
+a{color:var(--flutter)}
+.cta{margin-top:48px;background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:28px}
+.cta h2{margin-top:0}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--flutter2),#013a68);color:#fff;font-weight:700;padding:12px 22px;border-radius:12px;text-decoration:none;margin-top:8px}
+footer{border-top:1px solid var(--border);padding:26px 0;color:var(--muted);font-size:.9rem}
+@media(max-width:640px){h1{font-size:1.8rem}}</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="../">Erfan Hasnat<small>Flutter Developer</small></a>
+<a class="back" href="../#writing">All writing</a>
+</div></header>
+<main><div class="wrap">
+<p class="kicker">// Writing</p>
+<h1>How app blocking works on iOS</h1>
+<p class="meta">Md. Erfan Hasnat · 17 December 2026 · 5 min read</p>
+<p>People assume an app blocker on iOS works like one on Android: watch which app is in front, and jump in when a blocked one opens. iOS does not allow that at all. There is no API to see what app the user just opened, and no way to draw over another app. Apple built its own system for this, and if you want to block apps, you work inside it.</p>
+<p>I learned this building <a href="https://apps.apple.com/app/focus-key-stay-focused/id6775448452">Focus Key</a>, a focus app that locks distracting apps until you tap a physical NFC key. Here is how the iOS side actually works.</p>
+<h2>The three frameworks</h2>
+<p>Apple splits the job across three frameworks, and you need all of them:</p>
+<ul>
+<li><strong>FamilyControls</strong> asks the user for permission and shows Apple's own app picker. Your app never sees which apps the user picked. You get opaque tokens instead of bundle IDs. That is deliberate: Apple does not want apps building a list of what is on someone's phone.</li>
+<li><strong>ManagedSettings</strong> applies the actual block. You hand it the tokens and the system puts a shield over those apps.</li>
+<li><strong>DeviceActivity</strong> runs schedules and monitoring in the background, so a block can start or end at a set time even when your app is closed.</li>
+</ul>
+<h2>Applying the shield</h2>
+<p>Once the user has picked apps and given permission, applying the block is short Swift code:</p>
+<pre><code>let store = ManagedSettingsStore()
+store.shield.applications = selectedApps
+store.shield.applicationCategories = selectedCategories
+store.application.denyAppRemoval = true</code></pre>
+<p>That last line matters more than it looks. Without it, a user in a weak moment just deletes your app and the block is gone. With it, iOS refuses to remove the app while the shield is on.</p>
+<p>When the user opens a blocked app, iOS shows a shield screen. You can customise it with a ShieldConfiguration extension: your title, your message, your button. But it is still Apple's screen. You cannot put a text field on it, you cannot run your own logic from it beyond a button tap, and the tap can only dismiss or open your app.</p>
+<h2>The 15-minute problem</h2>
+<p>Breaks are where it gets tricky. DeviceActivity schedules have a minimum interval of 15 minutes. If a user takes a 5-minute break, you cannot simply schedule "re-lock in 5 minutes" the normal way.</p>
+<p>The workaround I use is the schedule's warning time. You set a schedule that starts at the 15-minute minimum, but ask for a warning event earlier, at the moment the break should actually end. When the warning fires, your DeviceActivityMonitor extension re-applies the shield. The user gets their 5-minute break, and the apps lock again on time.</p>
+<p>One detail that bites: the extension runs in its own process with tight memory limits. Anything it needs, like when the break ends, has to be saved to the shared app-group defaults before you schedule. If you keep that state only in your main app, the extension will not see it.</p>
+<h2>What this means for your product</h2>
+<p>A few honest limits to plan around:</p>
+<ul>
+<li>You cannot show a custom full-screen lock screen on iOS. The shield is Apple's, with your words on it.</li>
+<li>You cannot tell which specific app the user tried to open. Tokens stay opaque.</li>
+<li>Permission is a real step. FamilyControls authorization needs an entitlement from Apple, and the user has to approve it. Design your onboarding around that screen, because if they tap "Don't Allow", nothing else works.</li>
+<li>Testing needs a real device. The simulator will not show you real shielding behaviour.</li>
+</ul>
+<p>None of this makes iOS blocking weak. Once the shield is on, it is enforced by the operating system, which is stronger than anything an Android overlay can do. You just have to build the product around Apple's rules instead of fighting them.</p>
+<p>If you are planning a focus, parental control or screen-time feature and want to know what is actually possible on iOS and Android, <a href="../#contact">write to me</a>. I have shipped this in production and I will give you a straight answer.</p>
+<div class="cta">
+<h2>Building something like this?</h2>
+<p>I build Flutter apps with native parts like Screen Time controls, NFC and payments, and I handle the store releases too.</p>
+<a class="btn" href="../#contact">Start a project</a>
+</div>
+</div></main>
+<footer><div class="wrap">© 2026 Md. Erfan Hasnat · Flutter Developer · Dhaka, Bangladesh</div></footer>
+</body>
+</html>
